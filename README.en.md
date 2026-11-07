@@ -6,7 +6,6 @@ Container combining label, hint, error and control.
 
 - Category：Form
 - Since：0.1.0
-- Docs：[form-field](../../../docs/en/components/form-field.md)
 
 ## Install
 
@@ -56,19 +55,19 @@ import { UFormField } from '@uilo/kit-form-field';
 
 ### Props
 
-| Prop        | Type      | Default | Description                                 |
-| ----------- | --------- | ------- | ------------------------------------------- |
-| `label?`    | `string`  | `—`     | Label text.                                 |
-| `hint?`     | `string`  | `—`     | Helper text shown when there is no error.   |
-| `error?`    | `string`  | `—`     | Error text, takes precedence over the hint. |
-| `required?` | `boolean` | `false` | Show a required marker.                     |
-| `htmlFor?`  | `string`  | `—`     | Id of the associated control.               |
-| `id?`       | `string`  | `—`     | Container id.                               |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label?` | `string` | `—` | Label text. |
+| `hint?` | `string` | `—` | Helper text shown when there is no error. |
+| `error?` | `string` | `—` | Error text, takes precedence over the hint. |
+| `required?` | `boolean` | `false` | Show a required marker. |
+| `htmlFor?` | `string` | `—` | Id of the associated control. |
+| `id?` | `string` | `—` | Container id. |
 
 ### Slots
 
-| Slot      | Description   |
-| --------- | ------------- |
+| Slot | Description |
+| --- | --- |
 | `default` | Form control. |
 
 ## Examples
