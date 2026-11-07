@@ -1,0 +1,12 @@
+{
+  "meta.title": "Form field",
+  "meta.description": "Container combining label, hint, error and control.",
+  "props.label": "Label text.",
+  "props.hint": "Helper text shown when there is no error.",
+  "props.error": "Error text, takes precedence over the hint.",
+  "props.required": "Show a required marker.",
+  "props.htmlFor": "Id of the associated control.",
+  "props.id": "Container id.",
+  "slots.default": "Form control.",
+  "examples.BasicDemo": "Basic usage"
+}

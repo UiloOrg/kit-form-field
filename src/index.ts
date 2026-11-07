@@ -1,0 +1,2 @@
+export { default as UFormField } from './UFormField.vue';
+export type { Props as FormFieldProps, Slots as FormFieldSlots } from './form-field.types';
