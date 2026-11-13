@@ -55,19 +55,19 @@ import { UFormField } from '@uilo/kit-form-field';
 
 ### 属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `label?` | `string` | `—` | 标签文本。 |
-| `hint?` | `string` | `—` | 辅助说明，错误为空时展示。 |
-| `error?` | `string` | `—` | 错误文本，优先于 hint。 |
-| `required?` | `boolean` | `false` | 是否显示必填标记。 |
-| `htmlFor?` | `string` | `—` | 关联控件的 id。 |
-| `id?` | `string` | `—` | 字段容器 id。 |
+| 属性        | 类型      | 默认值  | 说明                       |
+| ----------- | --------- | ------- | -------------------------- |
+| `label?`    | `string`  | `—`     | 标签文本。                 |
+| `hint?`     | `string`  | `—`     | 辅助说明，错误为空时展示。 |
+| `error?`    | `string`  | `—`     | 错误文本，优先于 hint。    |
+| `required?` | `boolean` | `false` | 是否显示必填标记。         |
+| `htmlFor?`  | `string`  | `—`     | 关联控件的 id。            |
+| `id?`       | `string`  | `—`     | 字段容器 id。              |
 
 ### 插槽
 
-| 插槽 | 说明 |
-| --- | --- |
+| 插槽      | 说明       |
+| --------- | ---------- |
 | `default` | 表单控件。 |
 
 ## 示例
