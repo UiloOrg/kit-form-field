@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { UInput } from '@uilo/kit-input';
 
-import { UFormField } from '../src';
+import { UFormField } from '@uilo/kit-form-field';
 </script>
 
 <template>
