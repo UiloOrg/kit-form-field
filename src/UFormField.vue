@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { FORM_CONTEXT_KEY } from '@uilo/kit-config';
+import { computed, inject, useSlots } from 'vue';
 
 import type { Props, Slots } from './form-field.types';
 
@@ -10,27 +11,47 @@ const props = withDefaults(defineProps<Props>(), {
   required: false,
 });
 defineSlots<Slots>();
+const slots = useSlots();
+const form = inject(FORM_CONTEXT_KEY, null);
+const position = computed(() => props.labelPosition ?? form?.labelPosition ?? 'top');
+const labelAlign = computed(() => form?.labelAlign ?? 'right');
+const fieldStyle = computed(() => {
+  const width = form?.labelWidth;
+  if (width === undefined) return undefined;
+  return {
+    '--uilo-form-label-width': typeof width === 'number' ? `${width}px` : width,
+  };
+});
 
 const describedBy = computed(() => (props.id ? `${props.id}-message` : undefined));
 const message = computed(() => props.error || props.hint);
 </script>
 
 <template>
-  <div :id="id" class="u-form-field" :class="{ 'is-invalid': Boolean(error) }">
-    <label v-if="label" class="u-form-field__label" :for="htmlFor">
-      {{ label }}
+  <div
+    :id="id"
+    class="u-form-field"
+    :class="[
+      `u-form-field--${position}`,
+      `u-form-field--label-${labelAlign}`,
+      { 'is-invalid': Boolean(error) },
+    ]"
+    :style="fieldStyle"
+  >
+    <label v-if="label || slots.label" class="u-form-field__label" :for="htmlFor">
+      <slot name="label">{{ label }}</slot>
       <span v-if="required" class="u-form-field__required" aria-hidden="true">*</span>
     </label>
     <div class="u-form-field__control" :aria-describedby="message ? describedBy : undefined">
       <slot />
     </div>
     <p
-      v-if="message"
+      v-if="message || slots.message"
       :id="describedBy"
       class="u-form-field__message"
       :role="error ? 'alert' : undefined"
     >
-      {{ message }}
+      <slot name="message">{{ message }}</slot>
     </p>
   </div>
 </template>
@@ -40,6 +61,39 @@ const message = computed(() => props.error || props.hint);
   display: grid;
   gap: var(--uilo-space-1);
   font-family: var(--uilo-font-sans);
+}
+
+.u-form-field--left {
+  grid-template-columns: var(--uilo-form-label-width, auto) minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--uilo-space-3);
+}
+
+.u-form-field--left .u-form-field__label {
+  padding-top: var(--uilo-space-1);
+}
+
+.u-form-field--left.u-form-field--label-right .u-form-field__label {
+  text-align: right;
+}
+
+.u-form-field--left .u-form-field__message {
+  grid-column: 2;
+}
+
+.u-form-field--inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.u-form-field--inline .u-form-field__label {
+  white-space: nowrap;
+}
+
+.u-form-field--inline .u-form-field__message {
+  flex-basis: 100%;
 }
 
 .u-form-field__label {

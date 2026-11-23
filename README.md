@@ -6,17 +6,12 @@
 
 - 分类：表单
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-form-field](https://github.com/UiloOrg/kit-form-field)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-form-field
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-form-field/style.css';
 ```
 
 ## 使用
@@ -51,6 +46,11 @@ import { UFormField } from '@uilo/kit-form-field';
 </style>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：FeaturesDemo
+
 ## API
 
 ### 属性
@@ -66,10 +66,8 @@ import { UFormField } from '@uilo/kit-form-field';
 
 ### 插槽
 
-| 插槽      | 说明       |
-| --------- | ---------- |
-| `default` | 表单控件。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
+| 插槽      | 说明                                        |
+| --------- | ------------------------------------------- |
+| `default` | 表单控件。                                  |
+| `label`   | 自定义标签内容，替代 label 文本。           |
+| `message` | 自定义提示/错误内容，替代 hint/error 文本。 |

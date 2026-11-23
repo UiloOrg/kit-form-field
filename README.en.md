@@ -6,17 +6,12 @@ Container combining label, hint, error and control.
 
 - Category：Form
 - Since：0.1.0
+- Repository：[UiloOrg/kit-form-field](https://github.com/UiloOrg/kit-form-field)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-form-field
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-form-field/style.css';
 ```
 
 ## Usage
@@ -51,6 +46,11 @@ import { UFormField } from '@uilo/kit-form-field';
 </style>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Custom label and message slots
+
 ## API
 
 ### Props
@@ -69,7 +69,5 @@ import { UFormField } from '@uilo/kit-form-field';
 | Slot      | Description   |
 | --------- | ------------- |
 | `default` | Form control. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
+| `label`   | —             |
+| `message` | —             |

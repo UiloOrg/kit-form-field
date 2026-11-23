@@ -8,5 +8,6 @@
   "props.htmlFor": "Id of the associated control.",
   "props.id": "Container id.",
   "slots.default": "Form control.",
-  "examples.BasicDemo": "Basic usage"
+  "examples.BasicDemo": "Basic usage",
+  "examples.FeaturesDemo": "Label, hint and error"
 }

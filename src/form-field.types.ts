@@ -1,3 +1,5 @@
+import type { FormLabelPosition } from '@uilo/kit-config';
+
 /** 表单字段属性。 */
 export interface Props {
   /** 标签文本。 */
@@ -15,10 +17,16 @@ export interface Props {
   htmlFor?: string;
   /** 字段容器 id。 */
   id?: string;
+  /** 覆盖表单容器的标签位置。 */
+  labelPosition?: FormLabelPosition;
 }
 
 /** 表单字段插槽。 */
 export interface Slots {
   /** 表单控件。 */
   default: () => unknown;
+  /** 自定义标签内容，替代 label 文本。 */
+  label?: () => unknown;
+  /** 自定义提示/错误内容，替代 hint/error 文本。 */
+  message?: () => unknown;
 }
