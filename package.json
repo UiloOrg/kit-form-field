@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-form-field",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Uilo base-vue UFormField 组件",
   "type": "module",
   "main": "./dist/index.js",
@@ -42,9 +42,9 @@
     "@uilo/cli-config": "^0.1.1",
     "@uilo/cli-docs": "^0.2.0",
     "@uilo/cli-rules": "^0.1.0",
-    "@uilo/kit-icon": "^0.1.1",
-    "@uilo/kit-input": "^0.1.0",
-    "@uilo/kit-textarea": "^0.1.1",
+    "@uilo/kit-icon": "^0.2.0",
+    "@uilo/kit-input": "^0.2.0",
+    "@uilo/kit-textarea": "^0.2.0",
     "@uilo/lint-config": "^0.1.1",
     "@uilo/test-utils": "^0.1.0",
     "@vitejs/plugin-vue": "^5.2.1",
@@ -83,5 +83,9 @@
   "dependencies": {
     "@uilo/kit-tokens": "^0.1.1",
     "@uilo/kit-style": "^0.1.0"
+  },
+  "uilo": {
+    "name": "UFormField",
+    "since": "0.1.0"
   }
 }
