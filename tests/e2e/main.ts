@@ -1,5 +1,12 @@
+import '../../../../commons/tokens/src/styles/tokens.css';
 import { createApp } from 'vue';
 
-import Demo from '../../examples/BasicDemo.vue';
+import BasicDemo from '../../examples/BasicDemo.vue';
+import FeaturesDemo from '../../examples/FeaturesDemo.vue';
 
-createApp(Demo).mount('#app');
+createApp(BasicDemo).mount('#app');
+
+const features = document.createElement('div');
+features.id = 'features';
+document.body.appendChild(features);
+createApp(FeaturesDemo).mount(features);

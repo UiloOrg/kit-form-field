@@ -1,10 +1,15 @@
 <script lang="ts">
-import type { FormLabelPosition } from '@uilo/kit-config';
+import type { FormLabelAlign, FormLabelPosition } from '@uilo/kit-config';
 
 /** 表单字段属性。 */
 export interface Props {
   /** 标签文本。 */
   label?: string;
+  /**
+   * 标签后缀，例如冒号。
+   * @en Suffix appended to the label, e.g. a colon.
+   */
+  labelSuffix?: string;
   /** 辅助说明，错误为空时展示。 */
   hint?: string;
   /** 错误文本，优先于 hint。 */
@@ -14,18 +19,49 @@ export interface Props {
    * @default false
    */
   required?: boolean;
+  /**
+   * 必填标记文本。
+   * @default '*'
+   * @en Text of the required marker.
+   */
+  requiredMark?: string;
   /** 关联控件的 id。 */
   htmlFor?: string;
-  /** 字段容器 id。 */
+  /** 字段容器 id；未传时自动生成。 */
   id?: string;
   /** 覆盖表单容器的标签位置。 */
   labelPosition?: FormLabelPosition;
+  /**
+   * 覆盖表单容器的标签对齐。
+   * @en Overrides the form label alignment.
+   */
+  labelAlign?: FormLabelAlign;
+  /**
+   * 覆盖表单容器的标签宽度。
+   * @en Overrides the form label width.
+   */
+  labelWidth?: string | number;
+  /**
+   * 是否禁用字段外观。
+   * @default false
+   * @en Whether the field looks disabled.
+   */
+  disabled?: boolean;
 }
 
 /** 表单字段插槽。 */
 export interface Slots {
-  /** 表单控件。 */
-  default: () => unknown;
+  /**
+   * 表单控件；作用域提供可访问性关联值。
+   * @en Form control; scope exposes accessibility association values.
+   */
+  default: (scope: {
+    describedBy?: string;
+    labelledBy?: string;
+    invalid: boolean;
+    required: boolean;
+    disabled: boolean;
+  }) => unknown;
   /** 自定义标签内容，替代 label 文本。 */
   label?: () => unknown;
   /** 自定义提示/错误内容，替代 hint/error 文本。 */
@@ -35,54 +71,80 @@ export interface Slots {
 
 <script setup lang="ts">
 import { FORM_CONTEXT_KEY } from '@uilo/kit-config';
-import { computed, inject, useSlots } from 'vue';
+import { computed, inject, useId, useSlots } from 'vue';
 
 const props = withDefaults(defineProps<Props>(), {
   label: '',
+  labelSuffix: '',
   hint: '',
   error: '',
   required: false,
+  requiredMark: '*',
+  htmlFor: '',
+  id: undefined,
+  labelPosition: undefined,
+  labelAlign: undefined,
+  labelWidth: undefined,
+  disabled: false,
 });
 defineSlots<Slots>();
 const slots = useSlots();
+const uid = useId();
 const form = inject(FORM_CONTEXT_KEY, null);
+const fieldId = computed(() => props.id ?? `u-form-field-${uid}`);
+const labelId = computed(() => `${fieldId.value}-label`);
+const messageId = computed(() => `${fieldId.value}-message`);
 const position = computed(() => props.labelPosition ?? form?.labelPosition ?? 'top');
-const labelAlign = computed(() => form?.labelAlign ?? 'right');
+const labelAlign = computed(() => props.labelAlign ?? form?.labelAlign ?? 'right');
 const fieldStyle = computed(() => {
-  const width = form?.labelWidth;
+  const width = props.labelWidth ?? form?.labelWidth;
   if (width === undefined) return undefined;
   return {
     '--uilo-form-label-width': typeof width === 'number' ? `${width}px` : width,
   };
 });
 
-const describedBy = computed(() => (props.id ? `${props.id}-message` : undefined));
 const message = computed(() => props.error || props.hint);
+const invalid = computed(() => Boolean(props.error));
 </script>
 
 <template>
   <div
-    :id="id"
+    :id="fieldId"
     class="u-form-field"
     :class="[
       `u-form-field--${position}`,
       `u-form-field--label-${labelAlign}`,
-      { 'is-invalid': Boolean(error) },
+      { 'is-invalid': invalid, 'is-disabled': disabled },
     ]"
     :style="fieldStyle"
   >
-    <label v-if="label || slots.label" class="u-form-field__label" :for="htmlFor">
-      <slot name="label">{{ label }}</slot>
-      <span v-if="required" class="u-form-field__required" aria-hidden="true">*</span>
+    <label
+      v-if="label || slots.label"
+      :id="labelId"
+      class="u-form-field__label"
+      :for="htmlFor || undefined"
+    >
+      <slot name="label">{{ label }}</slot
+      >{{ labelSuffix
+      }}<span v-if="required" class="u-form-field__required" aria-hidden="true">{{
+        requiredMark
+      }}</span>
     </label>
-    <div class="u-form-field__control" :aria-describedby="message ? describedBy : undefined">
-      <slot />
+    <div class="u-form-field__control">
+      <slot
+        :described-by="message ? messageId : undefined"
+        :labelled-by="label || slots.label ? labelId : undefined"
+        :invalid="invalid"
+        :required="required"
+        :disabled="disabled"
+      />
     </div>
     <p
       v-if="message || slots.message"
-      :id="describedBy"
+      :id="messageId"
       class="u-form-field__message"
-      :role="error ? 'alert' : undefined"
+      :role="invalid ? 'alert' : undefined"
     >
       <slot name="message">{{ message }}</slot>
     </p>
@@ -134,6 +196,10 @@ const message = computed(() => props.error || props.hint);
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-medium);
   line-height: var(--uilo-line-height-tight);
+}
+
+.u-form-field.is-disabled .u-form-field__label {
+  color: var(--uilo-color-text-muted);
 }
 
 .u-form-field__required {

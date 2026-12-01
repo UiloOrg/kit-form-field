@@ -1,5 +1,6 @@
 {
   "meta.title": "表单字段",
   "meta.description": "标签、提示、错误与控件的组合容器。",
-  "examples.FeaturesDemo": "标签、提示与错误"
+  "examples.FeaturesDemo": "标签、提示与错误",
+  "examples.BasicDemo": "基础用法"
 }

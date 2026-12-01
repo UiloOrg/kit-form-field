@@ -14,28 +14,58 @@ const callback = ref('');
 <template>
   <div class="example-column">
     <UFormField html-for="custom-label" label-position="inline">
+      <template #default="{ describedBy, labelledBy }">
+        <UInput
+          id="custom-label"
+          :aria-labelledby="labelledBy"
+          :aria-describedby="describedBy"
+          placeholder="标签可包含图标与自定义内容"
+        />
+      </template>
       <template #label>
         <span class="field-label">
           自定义标签
           <UIcon name="info" size="sm" aria-label="说明" />
         </span>
       </template>
-      <UInput id="custom-label" placeholder="标签可包含图标与自定义内容" />
     </UFormField>
-    <UFormField label="发布说明" hint="支持 Markdown，最多 500 字">
-      <UTextarea v-model="description" :rows="3" placeholder="本次更新内容" />
+    <UFormField v-slot="{ describedBy }" label="发布说明" hint="支持 Markdown，最多 500 字">
+      <UTextarea
+        v-model="description"
+        :rows="3"
+        :aria-describedby="describedBy"
+        placeholder="本次更新内容"
+      />
     </UFormField>
-    <UFormField label="应用名" required error="名称已被占用" html-for="field-name">
-      <UInput id="field-name" v-model="name" invalid />
+    <UFormField
+      v-slot="{ describedBy, invalid, required }"
+      label="应用名"
+      required
+      error="名称已被占用"
+      html-for="field-name"
+    >
+      <UInput
+        id="field-name"
+        v-model="name"
+        :invalid="invalid"
+        :required="required"
+        :aria-describedby="describedBy"
+      />
     </UFormField>
     <UFormField label="回调地址">
+      <template #default="{ describedBy }">
+        <UInput
+          v-model="callback"
+          :aria-describedby="describedBy"
+          placeholder="https://example.com/callback"
+        />
+      </template>
       <template #message>
         <span class="field-message">
           <UIcon name="warning" size="sm" aria-hidden="true" />
           必须使用 HTTPS
         </span>
       </template>
-      <UInput v-model="callback" placeholder="https://example.com/callback" />
     </UFormField>
   </div>
 </template>

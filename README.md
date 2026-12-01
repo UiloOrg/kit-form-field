@@ -38,20 +38,48 @@ import { UFormField } from '@uilo/kit-form-field';
   <div class="example-column">
     <section class="demo-item">
       <h3 class="demo-item__title">Label and hint</h3>
-      <UFormField label="App ID" hint="Lowercase letters, digits and dots" html-for="app-id">
-        <UInput id="app-id" placeholder="com.example.app" />
+      <UFormField
+        v-slot="{ describedBy }"
+        label="App ID"
+        label-suffix=":"
+        hint="Lowercase letters, digits and dots"
+        html-for="app-id"
+      >
+        <UInput id="app-id" :aria-describedby="describedBy" placeholder="com.example.app" />
       </UFormField>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Required field</h3>
-      <UFormField label="Email" required html-for="email">
-        <UInput id="email" type="email" placeholder="dev@example.com" />
+      <UFormField
+        v-slot="{ describedBy, required }"
+        label="Email"
+        required
+        required-mark="Required"
+        html-for="email"
+      >
+        <UInput
+          id="email"
+          type="email"
+          :required="required"
+          :aria-describedby="describedBy"
+          placeholder="dev@example.com"
+        />
       </UFormField>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Error state</h3>
-      <UFormField label="Callback URL" error="Invalid URL" html-for="callback">
-        <UInput id="callback" invalid model-value="ftp://" />
+      <UFormField
+        v-slot="{ describedBy, invalid }"
+        label="Callback URL"
+        error="Invalid URL"
+        html-for="callback"
+      >
+        <UInput
+          id="callback"
+          :invalid="invalid"
+          :aria-describedby="describedBy"
+          model-value="ftp://"
+        />
       </UFormField>
     </section>
   </div>
@@ -100,28 +128,62 @@ const callback = ref('');
 <template>
   <div class="example-column">
     <UFormField html-for="custom-label" label-position="inline">
+      <template #default="{ describedBy, labelledBy }">
+        <UInput
+          id="custom-label"
+          :aria-labelledby="labelledBy"
+          :aria-describedby="describedBy"
+          placeholder="Labels can contain icons and custom content"
+        />
+      </template>
       <template #label>
         <span class="field-label">
           Custom label
           <UIcon name="info" size="sm" aria-label="Hint" />
         </span>
       </template>
-      <UInput id="custom-label" placeholder="Labels can contain icons and custom content" />
     </UFormField>
-    <UFormField label="Release notes" hint="Markdown supported, up to 500 characters">
-      <UTextarea v-model="description" :rows="3" placeholder="What changed" />
+    <UFormField
+      v-slot="{ describedBy }"
+      label="Release notes"
+      hint="Markdown supported, up to 500 characters"
+    >
+      <UTextarea
+        v-model="description"
+        :rows="3"
+        :aria-describedby="describedBy"
+        placeholder="What changed"
+      />
     </UFormField>
-    <UFormField label="App name" required error="Name is already taken" html-for="field-name">
-      <UInput id="field-name" v-model="name" invalid />
+    <UFormField
+      v-slot="{ describedBy, invalid, required }"
+      label="App name"
+      required
+      error="Name is already taken"
+      html-for="field-name"
+    >
+      <UInput
+        id="field-name"
+        v-model="name"
+        :invalid="invalid"
+        :required="required"
+        :aria-describedby="describedBy"
+      />
     </UFormField>
     <UFormField label="Callback URL">
+      <template #default="{ describedBy }">
+        <UInput
+          v-model="callback"
+          :aria-describedby="describedBy"
+          placeholder="https://example.com/callback"
+        />
+      </template>
       <template #message>
         <span class="field-message">
           <UIcon name="warning" size="sm" aria-hidden="true" />
           HTTPS is required
         </span>
       </template>
-      <UInput v-model="callback" placeholder="https://example.com/callback" />
     </UFormField>
   </div>
 </template>
@@ -153,17 +215,22 @@ const callback = ref('');
 | Prop             | Type                | Default | Description                                 |
 | ---------------- | ------------------- | ------- | ------------------------------------------- |
 | `label?`         | `string`            | `—`     | Label text.                                 |
+| `labelSuffix?`   | `string`            | `—`     | Suffix appended to the label, e.g. a colon. |
 | `hint?`          | `string`            | `—`     | Helper text shown when there is no error.   |
 | `error?`         | `string`            | `—`     | Error text, takes precedence over the hint. |
 | `required?`      | `boolean`           | `false` | Show a required marker.                     |
+| `requiredMark?`  | `string`            | `'*'`   | Text of the required marker.                |
 | `htmlFor?`       | `string`            | `—`     | Id of the associated control.               |
 | `id?`            | `string`            | `—`     | Container id.                               |
 | `labelPosition?` | `FormLabelPosition` | `—`     | —                                           |
+| `labelAlign?`    | `FormLabelAlign`    | `—`     | Overrides the form label alignment.         |
+| `labelWidth?`    | `string \| number`  | `—`     | Overrides the form label width.             |
+| `disabled?`      | `boolean`           | `false` | Whether the field looks disabled.           |
 
 ### Slots
 
-| Slot      | Payload | Description   |
-| --------- | ------- | ------------- |
-| `default` | —       | Form control. |
-| `label`   | —       | —             |
-| `message` | —       | —             |
+| Slot      | Payload                                                                                                           | Description                                                                          |
+| --------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `default` | `describedBy: string`<br>`labelledBy: string`<br>`invalid: boolean`<br>`required: boolean`<br>`disabled: boolean` | Form control; scope exposes describedBy, labelledBy, invalid, required and disabled. |
+| `label`   | —                                                                                                                 | —                                                                                    |
+| `message` | —                                                                                                                 | —                                                                                    |

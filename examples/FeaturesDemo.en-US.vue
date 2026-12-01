@@ -14,28 +14,62 @@ const callback = ref('');
 <template>
   <div class="example-column">
     <UFormField html-for="custom-label" label-position="inline">
+      <template #default="{ describedBy, labelledBy }">
+        <UInput
+          id="custom-label"
+          :aria-labelledby="labelledBy"
+          :aria-describedby="describedBy"
+          placeholder="Labels can contain icons and custom content"
+        />
+      </template>
       <template #label>
         <span class="field-label">
           Custom label
           <UIcon name="info" size="sm" aria-label="Hint" />
         </span>
       </template>
-      <UInput id="custom-label" placeholder="Labels can contain icons and custom content" />
     </UFormField>
-    <UFormField label="Release notes" hint="Markdown supported, up to 500 characters">
-      <UTextarea v-model="description" :rows="3" placeholder="What changed" />
+    <UFormField
+      v-slot="{ describedBy }"
+      label="Release notes"
+      hint="Markdown supported, up to 500 characters"
+    >
+      <UTextarea
+        v-model="description"
+        :rows="3"
+        :aria-describedby="describedBy"
+        placeholder="What changed"
+      />
     </UFormField>
-    <UFormField label="App name" required error="Name is already taken" html-for="field-name">
-      <UInput id="field-name" v-model="name" invalid />
+    <UFormField
+      v-slot="{ describedBy, invalid, required }"
+      label="App name"
+      required
+      error="Name is already taken"
+      html-for="field-name"
+    >
+      <UInput
+        id="field-name"
+        v-model="name"
+        :invalid="invalid"
+        :required="required"
+        :aria-describedby="describedBy"
+      />
     </UFormField>
     <UFormField label="Callback URL">
+      <template #default="{ describedBy }">
+        <UInput
+          v-model="callback"
+          :aria-describedby="describedBy"
+          placeholder="https://example.com/callback"
+        />
+      </template>
       <template #message>
         <span class="field-message">
           <UIcon name="warning" size="sm" aria-hidden="true" />
           HTTPS is required
         </span>
       </template>
-      <UInput v-model="callback" placeholder="https://example.com/callback" />
     </UFormField>
   </div>
 </template>

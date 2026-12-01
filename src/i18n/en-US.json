@@ -7,7 +7,12 @@
   "props.required": "Show a required marker.",
   "props.htmlFor": "Id of the associated control.",
   "props.id": "Container id.",
-  "slots.default": "Form control.",
+  "slots.default": "Form control; scope exposes describedBy, labelledBy, invalid, required and disabled.",
   "examples.BasicDemo": "Basic usage",
-  "examples.FeaturesDemo": "Label, hint and error"
+  "examples.FeaturesDemo": "Label, hint and error",
+  "props.labelSuffix": "Suffix appended to the label, e.g. a colon.",
+  "props.requiredMark": "Text of the required marker.",
+  "props.labelAlign": "Overrides the form label alignment.",
+  "props.labelWidth": "Overrides the form label width.",
+  "props.disabled": "Whether the field looks disabled."
 }

@@ -8,20 +8,48 @@ import { UFormField } from '@uilo/kit-form-field';
   <div class="example-column">
     <section class="demo-item">
       <h3 class="demo-item__title">Label and hint</h3>
-      <UFormField label="App ID" hint="Lowercase letters, digits and dots" html-for="app-id">
-        <UInput id="app-id" placeholder="com.example.app" />
+      <UFormField
+        v-slot="{ describedBy }"
+        label="App ID"
+        label-suffix=":"
+        hint="Lowercase letters, digits and dots"
+        html-for="app-id"
+      >
+        <UInput id="app-id" :aria-describedby="describedBy" placeholder="com.example.app" />
       </UFormField>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Required field</h3>
-      <UFormField label="Email" required html-for="email">
-        <UInput id="email" type="email" placeholder="dev@example.com" />
+      <UFormField
+        v-slot="{ describedBy, required }"
+        label="Email"
+        required
+        required-mark="Required"
+        html-for="email"
+      >
+        <UInput
+          id="email"
+          type="email"
+          :required="required"
+          :aria-describedby="describedBy"
+          placeholder="dev@example.com"
+        />
       </UFormField>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Error state</h3>
-      <UFormField label="Callback URL" error="Invalid URL" html-for="callback">
-        <UInput id="callback" invalid model-value="ftp://" />
+      <UFormField
+        v-slot="{ describedBy, invalid }"
+        label="Callback URL"
+        error="Invalid URL"
+        html-for="callback"
+      >
+        <UInput
+          id="callback"
+          :invalid="invalid"
+          :aria-describedby="describedBy"
+          model-value="ftp://"
+        />
       </UFormField>
     </section>
   </div>

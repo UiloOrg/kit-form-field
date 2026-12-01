@@ -8,20 +8,48 @@ import { UFormField } from '@uilo/kit-form-field';
   <div class="example-column">
     <section class="demo-item">
       <h3 class="demo-item__title">标签与提示</h3>
-      <UFormField label="应用 ID" hint="小写字母、数字与点" html-for="app-id">
-        <UInput id="app-id" placeholder="com.example.app" />
+      <UFormField
+        v-slot="{ describedBy }"
+        label="应用 ID"
+        label-suffix="："
+        hint="小写字母、数字与点"
+        html-for="app-id"
+      >
+        <UInput id="app-id" :aria-describedby="describedBy" placeholder="com.example.app" />
       </UFormField>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">必填字段</h3>
-      <UFormField label="邮箱" required html-for="email">
-        <UInput id="email" type="email" placeholder="dev@example.com" />
+      <UFormField
+        v-slot="{ describedBy, required }"
+        label="邮箱"
+        required
+        required-mark="必填"
+        html-for="email"
+      >
+        <UInput
+          id="email"
+          type="email"
+          :required="required"
+          :aria-describedby="describedBy"
+          placeholder="dev@example.com"
+        />
       </UFormField>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">错误状态</h3>
-      <UFormField label="回调地址" error="地址不合法" html-for="callback">
-        <UInput id="callback" invalid model-value="ftp://" />
+      <UFormField
+        v-slot="{ describedBy, invalid }"
+        label="回调地址"
+        error="地址不合法"
+        html-for="callback"
+      >
+        <UInput
+          id="callback"
+          :invalid="invalid"
+          :aria-describedby="describedBy"
+          model-value="ftp://"
+        />
       </UFormField>
     </section>
   </div>
