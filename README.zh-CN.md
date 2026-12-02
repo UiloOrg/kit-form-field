@@ -210,13 +210,13 @@ const callback = ref('');
 
 | 属性             | 类型                | 默认值  | 说明                          |
 | ---------------- | ------------------- | ------- | ----------------------------- |
-| `label?`         | `string`            | `—`     | 标签文本。                    |
-| `labelSuffix?`   | `string`            | `—`     | 标签后缀，例如冒号。          |
-| `hint?`          | `string`            | `—`     | 辅助说明，错误为空时展示。    |
-| `error?`         | `string`            | `—`     | 错误文本，优先于 hint。       |
+| `label?`         | `string`            | `''`    | 标签文本。                    |
+| `labelSuffix?`   | `string`            | `''`    | 标签后缀，例如冒号。          |
+| `hint?`          | `string`            | `''`    | 辅助说明，错误为空时展示。    |
+| `error?`         | `string`            | `''`    | 错误文本，优先于 hint。       |
 | `required?`      | `boolean`           | `false` | 是否显示必填标记。            |
 | `requiredMark?`  | `string`            | `'*'`   | 必填标记文本。                |
-| `htmlFor?`       | `string`            | `—`     | 关联控件的 id。               |
+| `htmlFor?`       | `string`            | `''`    | 关联控件的 id。               |
 | `id?`            | `string`            | `—`     | 字段容器 id；未传时自动生成。 |
 | `labelPosition?` | `FormLabelPosition` | `—`     | 覆盖表单容器的标签位置。      |
 | `labelAlign?`    | `FormLabelAlign`    | `—`     | 覆盖表单容器的标签对齐。      |

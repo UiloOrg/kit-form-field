@@ -214,13 +214,13 @@ const callback = ref('');
 
 | Prop             | Type                | Default | Description                                 |
 | ---------------- | ------------------- | ------- | ------------------------------------------- |
-| `label?`         | `string`            | `—`     | Label text.                                 |
-| `labelSuffix?`   | `string`            | `—`     | Suffix appended to the label, e.g. a colon. |
-| `hint?`          | `string`            | `—`     | Helper text shown when there is no error.   |
-| `error?`         | `string`            | `—`     | Error text, takes precedence over the hint. |
+| `label?`         | `string`            | `''`    | Label text.                                 |
+| `labelSuffix?`   | `string`            | `''`    | Suffix appended to the label, e.g. a colon. |
+| `hint?`          | `string`            | `''`    | Helper text shown when there is no error.   |
+| `error?`         | `string`            | `''`    | Error text, takes precedence over the hint. |
 | `required?`      | `boolean`           | `false` | Show a required marker.                     |
 | `requiredMark?`  | `string`            | `'*'`   | Text of the required marker.                |
-| `htmlFor?`       | `string`            | `—`     | Id of the associated control.               |
+| `htmlFor?`       | `string`            | `''`    | Id of the associated control.               |
 | `id?`            | `string`            | `—`     | Container id.                               |
 | `labelPosition?` | `FormLabelPosition` | `—`     | —                                           |
 | `labelAlign?`    | `FormLabelAlign`    | `—`     | Overrides the form label alignment.         |

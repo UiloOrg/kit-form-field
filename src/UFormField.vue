@@ -70,10 +70,10 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { FORM_CONTEXT_KEY } from '@uilo/kit-config';
+import { FORM_CONTEXT_KEY, useComponentProps } from '@uilo/kit-config';
 import { computed, inject, useId, useSlots } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   label: '',
   labelSuffix: '',
   hint: '',
@@ -87,6 +87,7 @@ const props = withDefaults(defineProps<Props>(), {
   labelWidth: undefined,
   disabled: false,
 });
+const props = useComponentProps('UFormField', rawProps);
 defineSlots<Slots>();
 const slots = useSlots();
 const uid = useId();
@@ -95,7 +96,7 @@ const fieldId = computed(() => props.id ?? `u-form-field-${uid}`);
 const labelId = computed(() => `${fieldId.value}-label`);
 const messageId = computed(() => `${fieldId.value}-message`);
 const position = computed(() => props.labelPosition ?? form?.labelPosition ?? 'top');
-const labelAlign = computed(() => props.labelAlign ?? form?.labelAlign ?? 'right');
+const resolvedLabelAlign = computed(() => props.labelAlign ?? form?.labelAlign ?? 'right');
 const fieldStyle = computed(() => {
   const width = props.labelWidth ?? form?.labelWidth;
   if (width === undefined) return undefined;
@@ -114,7 +115,7 @@ const invalid = computed(() => Boolean(props.error));
     class="u-form-field"
     :class="[
       `u-form-field--${position}`,
-      `u-form-field--label-${labelAlign}`,
+      `u-form-field--label-${resolvedLabelAlign}`,
       { 'is-invalid': invalid, 'is-disabled': disabled },
     ]"
     :style="fieldStyle"
