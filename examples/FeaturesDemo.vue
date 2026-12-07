@@ -74,7 +74,7 @@ const callback = ref('');
 .example-column {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .field-label,

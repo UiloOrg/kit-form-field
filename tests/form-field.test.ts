@@ -103,6 +103,8 @@ describe('UFormField accessibility scope', () => {
     });
     expect(wrapper.classes()).toContain('u-form-field--left');
     expect(wrapper.classes()).toContain('u-form-field--label-left');
-    expect(wrapper.attributes('style')).toContain('--uilo-form-label-width: 160px');
+    expect(wrapper.attributes('style')).toContain(
+      '--uilo-form-label-width: calc(160 * var(--uilo-unit))',
+    );
   });
 });

@@ -101,7 +101,8 @@ const fieldStyle = computed(() => {
   const width = props.labelWidth ?? form?.labelWidth;
   if (width === undefined) return undefined;
   return {
-    '--uilo-form-label-width': typeof width === 'number' ? `${width}px` : width,
+    '--uilo-form-label-width':
+      typeof width === 'number' ? `calc(${width} * var(--uilo-unit))` : width,
   };
 });
 
