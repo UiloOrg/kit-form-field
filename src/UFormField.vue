@@ -71,6 +71,7 @@ export interface Slots {
 
 <script setup lang="ts">
 import { FORM_CONTEXT_KEY, useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, inject, useId, useSlots } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
@@ -101,8 +102,7 @@ const fieldStyle = computed(() => {
   const width = props.labelWidth ?? form?.labelWidth;
   if (width === undefined) return undefined;
   return {
-    '--uilo-form-label-width':
-      typeof width === 'number' ? `calc(${width} * var(--uilo-unit))` : width,
+    '--uilo-form-label-width': typeof width === 'number' ? px(width) : width,
   };
 });
 
@@ -127,8 +127,7 @@ const invalid = computed(() => Boolean(props.error));
       class="u-form-field__label"
       :for="htmlFor || undefined"
     >
-      <slot name="label">{{ label }}</slot
-      >{{ labelSuffix
+      <slot name="label">{{ label }}</slot>{{ labelSuffix
       }}<span v-if="required" class="u-form-field__required" aria-hidden="true">{{
         requiredMark
       }}</span>

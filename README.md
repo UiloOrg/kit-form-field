@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UFormField Form field
 
 English | [简体中文](https://github.com/UiloOrg/kit-form-field/blob/main/README.zh-CN.md)
@@ -89,7 +96,7 @@ import { UFormField } from '@uilo/kit-form-field';
 .example-column {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .demo-item {
@@ -192,7 +199,7 @@ const callback = ref('');
 .example-column {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .field-label,
