@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-form-field/blob/main/REA
 
 Container combining label, hint, error and control.
 
-- Category：Form
-- Since：0.1.0
-- Repository：[UiloOrg/kit-form-field](https://github.com/UiloOrg/kit-form-field)
-- Documentation：[uilo.dev/components/form-field](https://uilo.dev/components/form-field)
+- Category: Form
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-form-field](https://github.com/UiloOrg/kit-form-field)
+- Documentation: [uiloorg.github.io/kit/components/form-field](https://uiloorg.github.io/kit/components/form-field)
 
 ## Install
 

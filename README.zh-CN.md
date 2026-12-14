@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-form-field](https://github.com/UiloOrg/kit-form-field)
-- 文档：[uilo.dev/zh-CN/components/form-field](https://uilo.dev/zh-CN/components/form-field)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/form-field](https://uiloorg.github.io/kit/zh-CN/components/form-field)
 
 ## 安装
 
