@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
 
-import UFormField from '../src/UFormField.vue';
+import { UFormField } from '../src';
 
 describe('UFormField', () => {
   it('渲染标签、必填标记与插槽', () => {
