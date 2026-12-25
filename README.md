@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
-    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uiloorg.github.io/kit/brand/uilo-kit-lockup-dark.svg" />
+    <img src="https://uiloorg.github.io/kit/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
   </picture>
 </p>
 
@@ -238,3 +238,17 @@ const callback = ref('');
 | `default` | `describedBy: string`<br>`labelledBy: string`<br>`invalid: boolean`<br>`required: boolean`<br>`disabled: boolean` | Form control; scope exposes describedBy, labelledBy, invalid, required and disabled. |
 | `label`   | —                                                                                                                 | —                                                                                    |
 | `message` | —                                                                                                                 | —                                                                                    |
+
+### Type definitions
+
+#### `FormLabelPosition`
+
+```ts
+'top' | 'left' | 'inline';
+```
+
+#### `FormLabelAlign`
+
+```ts
+'left' | 'right';
+```

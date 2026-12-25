@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
-    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uiloorg.github.io/kit/brand/uilo-kit-lockup-dark.svg" />
+    <img src="https://uiloorg.github.io/kit/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
   </picture>
 </p>
 
@@ -234,3 +234,21 @@ const callback = ref('');
 | `default` | `describedBy: string`<br>`labelledBy: string`<br>`invalid: boolean`<br>`required: boolean`<br>`disabled: boolean` | 表单控件；作用域提供可访问性关联值。        |
 | `label`   | —                                                                                                                 | 自定义标签内容，替代 label 文本。           |
 | `message` | —                                                                                                                 | 自定义提示/错误内容，替代 hint/error 文本。 |
+
+### 类型定义
+
+#### `FormLabelPosition`
+
+表单标签位置：上下、左右、行内。
+
+```ts
+'top' | 'left' | 'inline';
+```
+
+#### `FormLabelAlign`
+
+表单标签对齐方式。
+
+```ts
+'left' | 'right';
+```
