@@ -127,7 +127,8 @@ const invalid = computed(() => Boolean(props.error));
       class="u-form-field__label"
       :for="htmlFor || undefined"
     >
-      <slot name="label">{{ label }}</slot>{{ labelSuffix
+      <slot name="label">{{ label }}</slot
+      >{{ labelSuffix
       }}<span v-if="required" class="u-form-field__required" aria-hidden="true">{{
         requiredMark
       }}</span>
