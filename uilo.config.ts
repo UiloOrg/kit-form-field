@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/form-field',
       category: { 'zh-CN': '表单', 'en-US': 'Form' },
+      since: '1.0.1',
       readmeBanner: {
         light: '/brand/uilo-kit-lockup.svg',
         dark: '/brand/uilo-kit-lockup-dark.svg',
